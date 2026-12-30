@@ -1,32 +1,46 @@
-let scores = {
-    player: 0,
-    computer: 0
+let countOfRounds = 0;
+
+let game = {
+    playerScore: 0,
+    computerScore: 0
 }
 
 function rockPaperScissors(playerChoice) {
+    countOfRounds += 1
+
     const choices = ["rock", "paper", "scissors"]
     const computerChoice = choices[Math.floor(Math.random() * 3)]
 
-    let game = {
-        player: playerChoice,
-        computer: computerChoice
-    }
-    if((game.player === "scissors" && game.computer === "paper") ||
-    (game.player === "paper" && game.computer === "rock") ||
-    (game.player === "rock" && game.computer === "scissors")) {
-        scores.player += 1
-        return `Player gets the point! ${game.player} beats ${game.computer}.`
-    }
-    else if((game.computer === "scissors" && game.player === "paper") ||
-    (game.computer === "paper" && game.player === "rock") ||
-    (game.computer === "rock" && game.player === "scissors")) {
-        scores.computer += 1
-        return `Computer gets the point! ${game.computer} beats ${game.player}.`
-    }
-    else {
-        return `It's a tie. You both chose ${game.player}.`
+
+    let round = {
+        playerChoice: playerChoice,
+        computerChoice: computerChoice,
+        point: "",
     }
 
+    let message = "";
+
+    if((round.playerChoice === "scissors" && round.computerChoice === "paper") ||
+    (round.playerChoice === "paper" && round.computerChoice === "rock") ||
+    (round.playerChoice === "rock" && round.computerChoice === "scissors")) {
+        game.playerScore += 1
+        round.point = "player"
+        message = `Player gets the point! ${round.playerChoice} beats ${round.computerChoice}.`
+    }
+    else if((round.computerChoice === "scissors" && round.playerChoice === "paper") ||
+    (round.computerChoice === "paper" && round.playerChoice === "rock") ||
+    (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
+        game.computerScore += 1
+        round.point = "computer"
+        message = `Computer gets the point! ${round.computerChoice} beats ${round.playerChoice}.`
+    }
+    else {
+        round.point = "tie"
+        message = `It's a tie. You both chose ${round.playerChoice}.`
+    }
+
+    game[`round${countOfRounds}`] = round
+    return message
 }
 
 function hasGameEnded() {
@@ -36,8 +50,13 @@ function hasGameEnded() {
             choices[i].setAttribute("disabled", "")
         }
         winLabel.style.display = "block"
-        winLabel.textContent = `Player scored ${scores.player}. Computer scored ${scores.computer}.`
+        winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
         resetBtn.style.display = "block"
+        countOfRounds = 0
+        game = {
+            playerScore: 0,
+            computerScore: 0
+        }
     }
     
 }
@@ -53,8 +72,8 @@ function displayResult(result) {
         for (let i=0;i<choices.length;i++) {
             choices[i].removeAttribute("disabled")
         }
-        computerScoreElement.textContent = scores.computer
-        playerScoreElement.textContent = scores.player
+        computerScoreElement.textContent = game.computerScore
+        playerScoreElement.textContent = game.playerScore
         hasGameEnded()
     }, 1800)
     
