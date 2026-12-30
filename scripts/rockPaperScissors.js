@@ -91,7 +91,7 @@ function displayResult(result) {
     // disable button interactions while computer chooses
     roundsDisabled = true
     resultElement.textContent = "Computer is choosing..."
-    // wait 1.8 seconds before displaying result and re-enabling buttons
+    // wait 1 second before displaying result and re-enabling buttons
     setTimeout(function() {
         resultElement.textContent = result;
         computerScoreElement.textContent = game.computerScore

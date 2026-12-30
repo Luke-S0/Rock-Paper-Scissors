@@ -6,6 +6,8 @@ let game = {
     computerScore: 0
 }
 
+let roundsDisabled = false
+
 const verbs = {
     // each object within this object contains the verb for when each item wins/loses
     "rock": {
@@ -110,10 +112,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
 }
 
 function endGame() {
-    console.log("Game over")
-    for (let i=0;i<choices.length;i++) {
-        choices[i].setAttribute("disabled", "")
-    }
+    roundsDisabled = true
     winLabel.hidden = false
     winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
     resetBtn.hidden = false
@@ -123,24 +122,28 @@ function endGame() {
 
 function displayResult(result) {
     // disable button interactions while computer chooses
-    for (let i=0;i<choices.length;i++) {
-        choices[i].setAttribute("disabled", "")
-    }
+    roundsDisabled = true
     resultElement.textContent = "Computer is choosing..."
-    // wait 1.8 seconds before displaying result and re-enabling buttons
+    // wait 1 second before displaying result and re-enabling buttons
     setTimeout(function() {
         resultElement.textContent = result;
-        for (let i=0;i<choices.length;i++) {
-            choices[i].removeAttribute("disabled")
-        }
         computerScoreElement.textContent = game.computerScore
         playerScoreElement.textContent = game.playerScore
         if (game.playerScore === 3 || game.computerScore === 3) {
             endGame()
+        } else {
+            roundsDisabled = false
         }
     }, 1000)
     
     
+}
+
+function startNewRound(choice) {
+    if (!roundsDisabled) {
+        result = rockPaperScissors(choice)
+        displayResult(result)
+    }
 }
 
 // get all elements with class choice
@@ -156,9 +159,8 @@ const playerScoreElement = document.getElementById("player-score")
 // add EventListener to each element in the NodeList
 for (let i=0;i<choices.length;i++) {
     choices[i].addEventListener("click", () => {
-    result = rockPaperScissorsLizardSpock(choices[i].id);
-    displayResult(result)
-})
+        startNewRound(choices[i].id)
+    })
 }
 
 resetBtn.addEventListener("click", () => {
@@ -169,17 +171,36 @@ resetBtn.addEventListener("click", () => {
     resetBtn.hidden = true
     exportBtn.hidden = true
     exportElement.hidden = true
-    for (let i=0;i<choices.length;i++) {
-        choices[i].removeAttribute("disabled")
-    }
     countOfRounds = 0
     game = {
         playerScore: 0,
         computerScore: 0
     }
+    roundsDisabled = false
 })
 
 exportBtn.addEventListener("click", () => {
     exportElement.hidden = false
     exportElement.textContent = JSON.stringify(game, null, " ")
+})
+
+document.addEventListener("keydown", (e) => {
+    console.log(e.key)
+    switch (e.key.toUpperCase()) {
+        case "R":
+            startNewRound("rock")
+            break;
+        case "P":
+            startNewRound("paper")
+            break;
+        case "S":
+            startNewRound("scissors")
+            break;
+        case "L":
+            startNewRound("lizard")
+            break;
+        case "K":
+            startNewRound("spock")
+            break;
+    }
 })
