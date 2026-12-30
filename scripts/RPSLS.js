@@ -162,7 +162,7 @@ for (let i=0;i<choices.length;i++) {
 }
 
 resetBtn.addEventListener("click", () => {
-    scores.computer = scores.player = 0
+    game.computerScore = game.playerScore = 0
     computerScoreElement.textContent = playerScoreElement.textContent = "0"
     resultElement.textContent = ""
     winLabel.hidden = true

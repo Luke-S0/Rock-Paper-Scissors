@@ -131,6 +131,7 @@ for (let i=0;i<choices.length;i++) {
     })
 
     document.addEventListener("keydown", (e) => {
+        console.log(e.key)
         switch (e.key.toUpperCase) {
             case "R":
                 startNewRound("rock")
@@ -146,7 +147,7 @@ for (let i=0;i<choices.length;i++) {
 }
 
 resetBtn.addEventListener("click", () => {
-    scores.computer = scores.player = 0
+    game.playerScore = game.computerScore = 0
     computerScoreElement.textContent = playerScoreElement.textContent = "0"
     resultElement.textContent = ""
     winLabel.hidden = true
