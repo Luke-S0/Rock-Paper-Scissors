@@ -43,23 +43,21 @@ function rockPaperScissors(playerChoice) {
     return message
 }
 
-function hasGameEnded() {
-    if (scores.player === 3 || scores.computer === 3) {
-        console.log("Game over")
-        for (let i=0;i<choices.length;i++) {
-            choices[i].setAttribute("disabled", "")
-        }
-        winLabel.style.display = "block"
-        winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
-        resetBtn.style.display = "block"
-        countOfRounds = 0
-        game = {
-            playerScore: 0,
-            computerScore: 0
-        }
+function endGame() {
+    console.log("Game over")
+    for (let i=0;i<choices.length;i++) {
+        choices[i].setAttribute("disabled", "")
     }
-    
+    winLabel.style.display = "block"
+    winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
+    resetBtn.style.display = "block"
+    countOfRounds = 0
+    game = {
+        playerScore: 0,
+        computerScore: 0
+    }
 }
+
 function displayResult(result) {
     // disable button interactions while computer chooses
     for (let i=0;i<choices.length;i++) {
@@ -74,7 +72,9 @@ function displayResult(result) {
         }
         computerScoreElement.textContent = game.computerScore
         playerScoreElement.textContent = game.playerScore
-        hasGameEnded()
+        if (game.playerScore === 3 || game.computerScore === 3) {
+            hasGameEnded()
+        }
     }, 1800)
     
     
