@@ -129,21 +129,6 @@ for (let i=0;i<choices.length;i++) {
     choices[i].addEventListener("click", () => {
         startNewRound(choices[i].id);
     })
-
-    document.addEventListener("keydown", (e) => {
-        console.log(e.key)
-        switch (e.key.toUpperCase) {
-            case "R":
-                startNewRound("rock")
-                break;
-            case "P":
-                startNewRound("paper")
-                break;
-            case "S":
-                startNewRound("scissors")
-                break;
-        }
-    })
 }
 
 resetBtn.addEventListener("click", () => {
@@ -165,4 +150,19 @@ resetBtn.addEventListener("click", () => {
 exportBtn.addEventListener("click", () => {
     exportElement.hidden = false
     exportElement.textContent = JSON.stringify(game, null, " ")
+})
+
+document.addEventListener("keydown", (e) => {
+    console.log(e.key)
+    switch (e.key.toUpperCase) {
+        case "R":
+            startNewRound("rock")
+            break;
+        case "P":
+            startNewRound("paper")
+            break;
+        case "S":
+            startNewRound("scissors")
+            break;
+    }
 })
