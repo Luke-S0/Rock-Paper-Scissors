@@ -190,7 +190,6 @@ exportBtn.addEventListener("click", () => {
 })
 
 document.addEventListener("keydown", (e) => {
-    console.log(e.key)
     switch (e.key.toUpperCase()) {
         case "R":
             startNewRound("rock")
