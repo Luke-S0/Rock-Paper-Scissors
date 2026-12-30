@@ -1,0 +1,43 @@
+---
+layout: default
+title: Rock, Paper, Scissors, Lizard, Spock
+---
+<head>
+    <style>
+        #result, #export-result {
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 12px;
+            background-color: #222;
+        }   
+
+        #export-result {
+            font-family: monospace;
+        }
+        #win-label {
+            border: 2px solid #373;
+            border-radius: 12px;
+            padding: 12px;
+            background-color: #2d422d;
+        }       
+    </style>
+</head>
+<body>
+    <h2>Rock Paper Scissors, Lizard, Spock</h2>
+    <p>Play "Rock, Paper, Scissors, Lizard, Spock" against the computer. You can view the source code <a href="https://github.com/Luke-S0/JavaScript-Scripts/blob/main/scripts/rockPaperScissors.js">here.</a></p>
+    
+    <p style="font-weight:bold">Computer: <span id="computer-score">0</span></p>
+    <p style="font-weight:bold">Player: <span id="player-score">0</span></p>
+    <button class="choice" id="rock">Rock</button>
+    <button class="choice" id="paper">Paper</button>
+    <button class="choice" id="scissors">Scissors</button>
+    <button class="choice" id="paper">Lizard</button>
+    <button class="choice" id="scissors">Spock</button>
+    
+    <p id="result"></p>
+    <p id="win-label" hidden></p>
+    <button id="reset" class="button" hidden>Reset game</button>
+    <button id="export" class="button" hidden>Export game to JSON</button>
+    <p id="export-result" hidden></p>
+</body>
+<script src="./scripts/RPSLS.js" defer></script>
