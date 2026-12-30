@@ -44,6 +44,18 @@ function getVerb(playerChoice, computerChoice) {
     return verbs[playerChoice][computerChoice]
 }
 
+const emojis = {
+    "rock": "🪨",
+    "scissors": "✂️",
+    "paper": "📄",
+    "lizard": "🦎",
+    "spock": "🖖"
+}
+
+function emojify(choice) {
+    return `${emojis[choice]} ${choice}`
+}
+
 function rockPaperScissorsLizardSpock(playerChoice) {
     countOfRounds += 1
 
@@ -70,7 +82,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
     (round.playerChoice === "rock" && round.computerChoice === "scissors")) {
         game.playerScore += 1
         round.point = "player"
-        message = `You won this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
+        message = `You won this round. ${emojify(round.playerChoice)} ${getVerb(round.playerChoice, round.computerChoice)} ${emojify(round.computerChoice)}.`
     }
     else if((round.computerChoice === "scissors" && round.playerChoice === "paper") ||
     (round.computerChoice === "paper" && round.playerChoice === "rock") ||
@@ -83,7 +95,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
     (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
         game.computerScore += 1
         round.point = "computer"
-        message = `You lost this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
+        message = `You lost this round. ${emojify(round.playerChoice)} ${getVerb(round.playerChoice, round.computerChoice)} ${emojify(round.computerChoice)}.`
     }
     else {
         round.point = "tie"

@@ -25,6 +25,17 @@ function getVerb(playerChoice, computerChoice) {
     return verbs[playerChoice][computerChoice]
 }
 
+const emojis = {
+    "rock": "🪨",
+    "scissors": "✂️",
+    "paper": "📄"
+}
+
+function emojify(choice) {
+    return `${emojis[choice]} ${choice}`
+}
+
+
 function rockPaperScissors(playerChoice) {
     countOfRounds += 1
 
@@ -45,18 +56,18 @@ function rockPaperScissors(playerChoice) {
     (round.playerChoice === "rock" && round.computerChoice === "scissors")) {
         game.playerScore += 1
         round.point = "player"
-        message = `You won this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
+        message = `You won this round. ${emojify(round.playerChoice)} ${getVerb(round.playerChoice, round.computerChoice)} ${emojify(round.computerChoice)}.`
     }
     else if((round.computerChoice === "scissors" && round.playerChoice === "paper") ||
     (round.computerChoice === "paper" && round.playerChoice === "rock") ||
     (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
         game.computerScore += 1
         round.point = "computer"
-        message = `You lost this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
+        message = `You lost this round. ${emojify(round.playerChoice)} ${getVerb(round.playerChoice, round.computerChoice)} ${emojify(round.computerChoice)}.`
     }
     else {
         round.point = "tie"
-        message = `It's a tie. You both chose ${round.playerChoice}.`
+        message = `It's a tie. You both chose ${emojify(round.playerChoice)}.`
     }
 
     game[`round${countOfRounds}`] = round
