@@ -6,6 +6,40 @@ let game = {
     computerScore: 0
 }
 
+const verbs = {
+    // each object within this object contains the verb for when each item wins/loses
+    "rock": {
+        "scissors": "crushes",
+        "paper": "is covered by",
+        "lizard": "crushes",
+        "spock": "is vaporised by"
+    },
+    "paper": {
+        "rock": "covers",
+        "scissors": "is cut by",
+        "spock": "disproves",
+        "lizard": "is eaten by"
+    },
+    "scissors": {
+        "paper": "cuts",
+        "rock": "crushed by",
+        "lizard": "decapitates",
+        "spock": "is smashed by"
+    },
+    "lizard": {
+        "spock": "poisons",
+        "paper": "eats",
+        "rock": "is crushed by",
+        "scissors": "is decapitated by"
+    },
+    "spock": {
+        "scissors": "smashes",
+        "rock": "vaporises",
+        "paper": "is disproved by",
+        "lizard": "is poisoned by"
+    }
+}
+
 function rockPaperScissorsLizardSpock(playerChoice) {
     countOfRounds += 1
 
@@ -32,7 +66,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
     (round.playerChoice === "rock" && round.computerChoice === "scissors")) {
         game.playerScore += 1
         round.point = "player"
-        message = `Player gets the point! ${round.playerChoice} beats ${round.computerChoice}.`
+        message = `You won this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
     }
     else if((round.computerChoice === "scissors" && round.playerChoice === "paper") ||
     (round.computerChoice === "paper" && round.playerChoice === "rock") ||
@@ -45,7 +79,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
     (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
         game.computerScore += 1
         round.point = "computer"
-        message = `Computer gets the point! ${round.computerChoice} beats ${round.playerChoice}.`
+        message = `You lost this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
     }
     else {
         round.point = "tie"
