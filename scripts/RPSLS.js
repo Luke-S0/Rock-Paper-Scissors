@@ -65,7 +65,7 @@ function rockPaperScissorsLizardSpock(playerChoice) {
     countOfRounds += 1
 
     const choices = ["rock", "paper", "scissors", "lizard", "spock"]
-    const computerChoice = choices[Math.floor(Math.random() * 3)]
+    const computerChoice = choices[Math.floor(Math.random() * 5)]
 
 
     let round = {
