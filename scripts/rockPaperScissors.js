@@ -89,7 +89,7 @@ function displayResult(result) {
         }
         computerScoreElement.textContent = game.computerScore
         playerScoreElement.textContent = game.playerScore
-        if (game.playerScore === 3 || game.computerScore === 3) {
+        if (game.playerScore === 4 || game.computerScore === 4) {
             endGame()
         }
     }, 1000)
