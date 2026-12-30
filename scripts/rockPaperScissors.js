@@ -52,7 +52,7 @@ function rockPaperScissors(playerChoice) {
     (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
         game.computerScore += 1
         round.point = "computer"
-        message = `You lost this round. ${round.player} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
+        message = `You lost this round. ${round.playerChoice} ${getVerb(round.playerChoice, round.computerChoice)} ${round.computerChoice}.`
     }
     else {
         round.point = "tie"
