@@ -55,7 +55,7 @@ const emojis = {
 function emojify(choice) {
     choiceText = choice.split("")
     choiceText[0] = choiceText[0].toUpperCase()
-    choiceText = choice.join("")
+    choiceText = choiceText.join("")
     return `${emojis[choice]} ${choiceText}`
 }
 
