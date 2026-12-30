@@ -32,9 +32,11 @@ const emojis = {
 }
 
 function emojify(choice) {
-    return `${emojis[choice]} ${choice}`
+    choiceText = choice.split("")
+    choiceText[0] = choiceText[0].toUpperCase()
+    choiceText = choice.join("")
+    return `${emojis[choice]} ${choiceText}`
 }
-
 
 function rockPaperScissors(playerChoice) {
     countOfRounds += 1
