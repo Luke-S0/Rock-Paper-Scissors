@@ -72,7 +72,7 @@ function displayResult(result) {
         if (game.playerScore === 3 || game.computerScore === 3) {
             endGame()
         }
-    }, 1800)
+    }, 1000)
     
     
 }

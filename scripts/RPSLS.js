@@ -1,0 +1,132 @@
+// This code file is for the variant, Rock Paper Scissors Lizard Spock
+let countOfRounds = 0;
+
+let game = {
+    playerScore: 0,
+    computerScore: 0
+}
+
+function rockPaperScissorsLizardSpock(playerChoice) {
+    countOfRounds += 1
+
+    const choices = ["rock", "paper", "scissors", "lizard", "spock"]
+    const computerChoice = choices[Math.floor(Math.random() * 3)]
+
+
+    let round = {
+        playerChoice: playerChoice,
+        computerChoice: computerChoice,
+        point: "",
+    }
+
+    let message = "";
+
+    if((round.playerChoice === "scissors" && round.computerChoice === "paper") ||
+    (round.playerChoice === "paper" && round.computerChoice === "rock") ||
+    (round.playerChoice === "rock" && round.computerChoice === "lizard") ||
+    (round.playerChoice === "lizard" && round.computerChoice === "spock") ||
+    (round.playerChoice === "spock" && round.computerChoice === "scissors") ||
+    (round.playerChoice === "scissors" && round.computerChoice === "lizard") ||
+    (round.playerChoice === "paper" && round.computerChoice === "spock") ||
+    (round.playerChoice === "spock" && round.computerChoice === "rock") ||
+    (round.playerChoice === "rock" && round.computerChoice === "scissors")) {
+        game.playerScore += 1
+        round.point = "player"
+        message = `Player gets the point! ${round.playerChoice} beats ${round.computerChoice}.`
+    }
+    else if((round.computerChoice === "scissors" && round.playerChoice === "paper") ||
+    (round.computerChoice === "paper" && round.playerChoice === "rock") ||
+    (round.computerChoice === "rock" && round.playerChoice === "lizard") ||
+    (round.computerChoice === "lizard" && round.playerChoice === "spock") ||
+    (round.computerChoice === "spock" && round.playerChoice === "scissors") ||
+    (round.computerChoice === "scissors" && round.playerChoice === "lizard") ||
+    (round.computerChoice === "paper" && round.playerChoice === "spock") ||
+    (round.computerChoice === "spock" && round.playerChoice === "rock") ||
+    (round.computerChoice === "rock" && round.playerChoice === "scissors")) {
+        game.computerScore += 1
+        round.point = "computer"
+        message = `Computer gets the point! ${round.computerChoice} beats ${round.playerChoice}.`
+    }
+    else {
+        round.point = "tie"
+        message = `It's a tie. You both chose ${round.playerChoice}.`
+    }
+
+    game[`round${countOfRounds}`] = round
+    return message
+}
+
+function endGame() {
+    console.log("Game over")
+    for (let i=0;i<choices.length;i++) {
+        choices[i].setAttribute("disabled", "")
+    }
+    winLabel.hidden = false
+    winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
+    resetBtn.hidden = false
+    exportBtn.hidden = false
+    
+}
+
+function displayResult(result) {
+    // disable button interactions while computer chooses
+    for (let i=0;i<choices.length;i++) {
+        choices[i].setAttribute("disabled", "")
+    }
+    resultElement.textContent = "Computer is choosing..."
+    // wait 1.8 seconds before displaying result and re-enabling buttons
+    setTimeout(function() {
+        resultElement.textContent = result;
+        for (let i=0;i<choices.length;i++) {
+            choices[i].removeAttribute("disabled")
+        }
+        computerScoreElement.textContent = game.computerScore
+        playerScoreElement.textContent = game.playerScore
+        if (game.playerScore === 3 || game.computerScore === 3) {
+            endGame()
+        }
+    }, 1000)
+    
+    
+}
+
+// get all elements with class choice
+const choices = document.querySelectorAll(".choice")
+const resultElement = document.getElementById("result")
+const exportElement = document.getElementById("export-result")
+const winLabel = document.getElementById("win-label")
+const resetBtn = document.getElementById("reset")
+const exportBtn = document.getElementById("export")
+const computerScoreElement = document.getElementById("computer-score")
+const playerScoreElement = document.getElementById("player-score")
+
+// add EventListener to each element in the NodeList
+for (let i=0;i<choices.length;i++) {
+    choices[i].addEventListener("click", () => {
+    result = rockPaperScissorsLizardSpock(choices[i].id);
+    displayResult(result)
+})
+}
+
+resetBtn.addEventListener("click", () => {
+    scores.computer = scores.player = 0
+    computerScoreElement.textContent = playerScoreElement.textContent = "0"
+    resultElement.textContent = ""
+    winLabel.hidden = true
+    resetBtn.hidden = true
+    exportBtn.hidden = true
+    exportElement.hidden = true
+    for (let i=0;i<choices.length;i++) {
+        choices[i].removeAttribute("disabled")
+    }
+    countOfRounds = 0
+    game = {
+        playerScore: 0,
+        computerScore: 0
+    }
+})
+
+exportBtn.addEventListener("click", () => {
+    exportElement.hidden = false
+    exportElement.textContent = JSON.stringify(game, null, " ")
+})
