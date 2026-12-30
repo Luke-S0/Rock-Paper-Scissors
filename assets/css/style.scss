@@ -20,6 +20,10 @@ body {
     margin-bottom: 12px;
 }
 
+button:hover {
+    text-decoration: none !important;
+}
+
 
 .mobile-button {
     border: 2px solid #435462;
