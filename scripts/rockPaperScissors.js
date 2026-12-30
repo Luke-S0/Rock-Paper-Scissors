@@ -48,14 +48,11 @@ function endGame() {
     for (let i=0;i<choices.length;i++) {
         choices[i].setAttribute("disabled", "")
     }
-    winLabel.style.display = "block"
+    winLabel.hidden = false
     winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
-    resetBtn.style.display = "block"
-    countOfRounds = 0
-    game = {
-        playerScore: 0,
-        computerScore: 0
-    }
+    resetBtn.hidden = false
+    exportBtn.hidden = false
+    
 }
 
 function displayResult(result) {
@@ -83,8 +80,10 @@ function displayResult(result) {
 // get all elements with class choice
 const choices = document.querySelectorAll(".choice")
 const resultElement = document.getElementById("result")
+const exportElement = document.getElementById("export-result")
 const winLabel = document.getElementById("win-label")
 const resetBtn = document.getElementById("reset")
+const exportBtn = document.getElementById("export")
 const computerScoreElement = document.getElementById("computer-score")
 const playerScoreElement = document.getElementById("player-score")
 
@@ -100,8 +99,21 @@ resetBtn.addEventListener("click", () => {
     scores.computer = scores.player = 0
     computerScoreElement.textContent = playerScoreElement.textContent = "0"
     resultElement.textContent = ""
-    winLabel.style.display = resetBtn.style.display = "none"
+    winLabel.hidden = true
+    resetBtn.hidden = true
+    exportBtn.hidden = true
+    exportElement.hidden = true
     for (let i=0;i<choices.length;i++) {
         choices[i].removeAttribute("disabled")
     }
+    countOfRounds = 0
+    game = {
+        playerScore: 0,
+        computerScore: 0
+    }
+})
+
+exportBtn.addEventListener("click", () => {
+    exportElement.hidden = false
+    exportElement.textContent = JSON.stringify(game, null, " ")
 })
