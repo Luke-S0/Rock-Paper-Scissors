@@ -40,6 +40,10 @@ const verbs = {
     }
 }
 
+function getVerb(playerChoice, computerChoice) {
+    return verbs[playerChoice][computerChoice]
+}
+
 function rockPaperScissorsLizardSpock(playerChoice) {
     countOfRounds += 1
 
