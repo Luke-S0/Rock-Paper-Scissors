@@ -141,7 +141,7 @@ function displayResult(result) {
 
 function startNewRound(choice) {
     if (!roundsDisabled) {
-        result = rockPaperScissors(choice)
+        result = rockPaperScissorsLizardSpock(choice)
         displayResult(result)
     }
 }
