@@ -70,7 +70,7 @@ function displayResult(result) {
         computerScoreElement.textContent = game.computerScore
         playerScoreElement.textContent = game.playerScore
         if (game.playerScore === 3 || game.computerScore === 3) {
-            hasGameEnded()
+            endGame()
         }
     }, 1800)
     
