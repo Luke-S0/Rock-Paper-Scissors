@@ -79,6 +79,7 @@ function rockPaperScissors(playerChoice) {
 }
 
 function endGame() {
+    console.log("Game ended.")
     roundsDisabled = true
     winLabel.hidden = false
     winLabel.textContent = `Player scored ${game.playerScore}. Computer scored ${game.computerScore}.`
@@ -96,6 +97,10 @@ function displayResult(result) {
         resultElement.textContent = result;
         computerScoreElement.textContent = game.computerScore
         playerScoreElement.textContent = game.playerScore
+        console.group(`ROUND ${countOfRounds}`)
+        console.dir(game)
+        console.log(`Round ${countOfRounds} has ended.`)
+        console.groupEnd()
         if (game.playerScore === 3 || game.computerScore === 3) {
             endGame()
         } else {
